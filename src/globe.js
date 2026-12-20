@@ -1,3 +1,4 @@
+const BASE_URL = import.meta.env.BASE_URL;
 // Orthographic ray–sphere intersection. Rotate visible surface normals back
 // into local space to sample the equirectangular map at each pixel.
 export function paint(
@@ -10,7 +11,6 @@ export function paint(
   resolution,
   preview = false,
 ) {
-  const BASE_URL = import.meta.env.BASE_URL;
   const ctx = canvas.getContext('2d')
   const n = resolution,
     saturn = id === 'saturn',
