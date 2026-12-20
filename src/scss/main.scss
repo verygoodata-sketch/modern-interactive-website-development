@@ -30,7 +30,7 @@ body {
     height: max(100svh, 850px);
     background:
       linear-gradient(90deg, #06080d55, transparent 65%),
-      url('/space.webp') center/cover;
+      url('space.webp') center/cover;
     z-index: -2;
     mask-image: linear-gradient(black 82%, transparent);
   }
