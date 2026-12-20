@@ -49,7 +49,7 @@ export default function App() {
     modal = $('dialog')
   const BASE_URL = import.meta.env.BASE_URL;
   const thumb = (p) =>
-    `<img src="`${BASE_URL}thumbs/${id}.webp`" alt="" width="72" height="72">`
+    `<img src="`${BASE_URL}thumbs/${p.id}.webp`" alt="" width="72" height="72">`
   const value = (p, m) => `${p[m[0]]} <small>${m[2]}</small>`
   choices.innerHTML = planets
     .map((p) => `<button type="button">${thumb(p)}${p.name}</button>`)
