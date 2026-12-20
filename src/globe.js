@@ -10,6 +10,7 @@ export function paint(
   resolution,
   preview = false,
 ) {
+  const BASE_URL = import.meta.env.BASE_URL;
   const ctx = canvas.getContext('2d')
   const n = resolution,
     saturn = id === 'saturn',
@@ -71,7 +72,7 @@ export function paint(
 
 export async function texture(id, limit) {
   const image = new Image()
-  image.src = `/maps/${id}.jpg`
+  image.src = `${BASE_URL}maps/${id}.jpg`;
   await image.decode()
   const buffer = document.createElement('canvas')
   buffer.width = Math.min(limit, image.width)
@@ -163,7 +164,7 @@ export function globe() {
     id = planet.id
     reset()
     canvas.style.opacity = 0
-    poster.src = `/thumbs/${id}.webp`
+    poster.src = `${BASE_URL}thumbs/${id}.webp`;
     poster.alt = planet.name
     poster.hidden = false
     stage.dataset.planet = id
