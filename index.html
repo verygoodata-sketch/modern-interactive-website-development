@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080a10">
+    <title>Орбита — интерактивный атлас Солнечной системы</title>
+  </head>
+  <body>
+    <header id="top">
+      <a class="brand" href="#top" aria-label="Орбита — к началу"
+        ><svg viewBox="0 0 48 44" width="48" height="44" aria-hidden="true">
+          <g transform="rotate(-34 24 22)" fill="currentColor">
+            <circle cx="24" cy="22" r="16" />
+            <path
+              d="M7 17C-13 28 60 28 41 17C67 31 -19 34 7 17"
+              fill="#090b10"
+              stroke="#090b10"
+              stroke-width="3"
+            />
+            <path
+              d="M8 16C-23 29 71 29 40 16C77 32 -29 32 8 16"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+          </g></svg
+        >ОРБИТА</a
+      >
+      <nav id="menu" aria-label="Главная навигация">
+        <a href="#planets" aria-current="location">Планеты</a
+        ><a href="#compare">Сравнение</a><a href="#about">Об атласе</a>
+      </nav>
+      <div class="actions">
+        <button type="button" id="sound" aria-pressed="false">
+          <i data-lucide="audio-lines"></i><span>Звук выкл.</span></button
+        ><button
+          type="button"
+          id="full"
+          class="circle"
+          aria-label="На весь экран"
+        >
+          <i data-lucide="maximize"></i></button
+        ><button
+          type="button"
+          id="toggle"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Меню"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="planets" aria-label="Планеты Солнечной системы">
+        <article class="hero">
+          <div class="intro" aria-live="polite">
+            <p class="kicker" id="ordinal"></p>
+            <h1>Марс</h1>
+            <p id="description"></p>
+          </div>
+          <div class="facts">
+            <dl id="stats"></dl>
+            <button type="button" class="primary" id="read">
+              Подробнее <i data-lucide="arrow-up-right"></i></button
+            ><button type="button" class="secondary" id="versus">
+              <i data-lucide="columns-2"></i>Сравнить
+            </button>
+          </div>
+          <figure id="stage">
+            <span class="orbit" aria-hidden="true"></span>
+            <div class="model">
+              <img id="poster" src="/thumbs/mars.webp" alt="Марс"><canvas
+                tabindex="0"
+                aria-label="Модель планеты. Поворачивайте перетаскиванием или стрелками клавиатуры."
+              ></canvas>
+            </div>
+            <div class="tools">
+              <button
+                type="button"
+                class="circle"
+                id="plus"
+                aria-label="Приблизить"
+              >
+                <i data-lucide="plus"></i></button
+              ><button
+                type="button"
+                class="circle"
+                id="minus"
+                aria-label="Отдалить"
+              >
+                <i data-lucide="minus"></i></button
+              ><button
+                type="button"
+                class="circle"
+                id="reset"
+                aria-label="Исходный вид"
+              >
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+            </div>
+            <figcaption>
+              <i data-lucide="rotate-3d"></i>Вращайте планету
+            </figcaption>
+          </figure>
+        </article>
+        <nav class="strip" aria-label="Выбор планеты">
+          <button
+            type="button"
+            class="circle"
+            id="prev"
+            aria-label="Предыдущая планета"
+          >
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <div id="choices"></div>
+          <button
+            type="button"
+            class="circle"
+            id="next"
+            aria-label="Следующая планета"
+          >
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </nav>
+      </section>
+      <section class="lower" id="compare">
+        <p class="kicker">Характеристики</p>
+        <h2>Сравнение планет</h2>
+        <div class="pairs"></div>
+        <table aria-label="Сравнение характеристик">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section class="lower" id="about">
+        <article>
+          <p class="kicker">Об атласе</p>
+          <h2>Орбита</h2>
+          <p>
+            Интерактивный атлас восьми планет Солнечной системы. Рассмотрите
+            детали поверхности и облачные пояса, узнайте, сколько длится местный
+            год, и сравните планеты между собой.
+          </p>
+        </article>
+        <aside aria-label="Частые вопросы">
+          <details>
+            <summary>Как управлять моделью?</summary>
+            <p>
+              Тяните планету мышью или пальцем. С клавиатуры выберите модель
+              клавишей Tab и используйте стрелки. Кнопки + и − меняют масштаб,
+              круговая стрелка возвращает исходный вид. Без поддержки Canvas
+              доступен статичный вид.
+            </p>
+          </details>
+          <details>
+            <summary>Соблюдён ли масштаб?</summary>
+            <p>
+              В обзоре планеты показаны в удобном для изучения размере, а линии
+              орбит условны. В таблице можно сравнить реальные средние диаметры
+              и расстояния до Солнца.
+            </p>
+          </details>
+          <details>
+            <summary>Откуда взяты данные?</summary>
+            <p>
+              Справочные значения округлены по материалам
+              <a href="https://science.nasa.gov/solar-system/planets/"
+                >NASA Science</a
+              >. Текстуры адаптированы из
+              <a href="https://www.solarsystemscope.com/textures/"
+                >Solar System Scope</a
+              >
+              по лицензии
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >. Освещение и оттенки стилизованы.
+            </p>
+          </details>
+        </aside>
+      </section>
+    </main>
+    <footer>
+      © Орбита, <time datetime="2026">2026</time><a href="#top">Наверх ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button type="button" class="circle" id="close" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+      <article></article>
+    </dialog>
+    <script type="module" src="/src/App.tsx"></script>
+  </body>
+</html>

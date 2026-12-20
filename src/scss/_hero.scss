@@ -1,0 +1,447 @@
+@use 'tokens' as *;
+#planets {
+  min-height: min(1100px, 100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(20px, 4.5vh, 55px);
+}
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  grid-template-rows: 1fr auto auto 1fr;
+  position: relative;
+  padding: 2.4rem 0 2.4rem 3%;
+  min-height: clamp(535px, 43vw, 740px);
+}
+.intro,
+.facts {
+  grid-column: 1;
+  z-index: 1;
+}
+.intro {
+  grid-row: 2;
+}
+.kicker {
+  @include flex(0.9rem);
+  text-transform: uppercase;
+  color: $accent;
+  font-size: clamp(0.68rem, 0.86vw, 0.89rem);
+  letter-spacing: 0.16em;
+  font-weight: 750;
+  &:before {
+    content: '';
+    width: 2.4rem;
+    height: 2px;
+    background: currentColor;
+  }
+}
+h1 {
+  font-size: clamp(5rem, 9vw, 10rem);
+  letter-spacing: -0.065em;
+  font-weight: 650;
+  line-height: 1.12;
+  margin: 0.065em 0 0.16em -0.05em;
+  &.long {
+    font-size: clamp(4rem, 7.2vw, 8.6rem);
+  }
+}
+#description {
+  font-size: clamp(1rem, 1.26vw, 1.3rem);
+  line-height: 1.65;
+  color: #c7c9d3;
+  max-width: 27em;
+}
+.facts {
+  grid-row: 3;
+  @include flex(1rem);
+  flex-wrap: wrap;
+}
+#stats {
+  width: 100%;
+  @include flex;
+  margin: clamp(1.6rem, 3.9vh, 3rem) 0 clamp(0.8rem, 2.6vh, 2rem);
+  div + div {
+    border-left: $line;
+    margin-left: clamp(1rem, 2.2vw, 3.2rem);
+    padding-left: clamp(1rem, 2.2vw, 3.2rem);
+  }
+  dt {
+    @include flex(0.42rem);
+    color: $muted;
+    font-size: clamp(0.75rem, 0.94vw, 1rem);
+    svg {
+      width: 1.12rem;
+      color: $accent;
+    }
+  }
+  dd {
+    font-size: clamp(1.12rem, 1.63vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-top: 0.38rem;
+    white-space: nowrap;
+  }
+  small {
+    font-weight: 500;
+    font-size: 0.7em;
+    color: #d1d3dc;
+  }
+}
+.primary,
+.secondary {
+  height: clamp(50px, 6.2vh, 60px);
+  border-radius: 4rem;
+  font-size: clamp(0.92rem, 1.12vw, 1.2rem);
+  padding: 0 clamp(1.2rem, 2vw, 2.4rem);
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+.primary {
+  background: $accent;
+  color: #130a06;
+  font-weight: 750;
+  gap: 1.5rem;
+  &:hover {
+    background: #ff9468;
+  }
+  svg {
+    stroke-width: 2;
+  }
+}
+.secondary {
+  border: 1px solid #ffffff48;
+  &:hover {
+    background: #ffffff10;
+  }
+}
+#stage {
+  position: absolute;
+  inset: 0 0 0 46%;
+  display: grid;
+  place-items: center;
+  --size: min(39vw, max(435px, 57svh), 650px);
+  --glow: #dc572a30;
+  --rim: #ff8d5a;
+  isolation: isolate;
+  &:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      closest-side at 43% 43%,
+      var(--glow),
+      transparent 98%
+    );
+    transform: scale(1.35);
+    z-index: -1;
+    pointer-events: none;
+  }
+  &[data-planet='earth'],
+  &[data-planet='neptune'],
+  &[data-planet='uranus'] {
+    --glow: #479aff33;
+    --rim: #9ecbff;
+  }
+  &[data-planet='mercury'],
+  &[data-planet='saturn'] {
+    --glow: #c4bcab29;
+    --rim: #f4e4c5;
+  }
+  &.static {
+    .tools,
+    figcaption,
+    canvas {
+      display: none;
+    }
+  }
+  canvas {
+    transition: opacity 0.24s ease-out;
+  }
+}
+main {
+  overflow: clip;
+  overflow-clip-margin: 4vw;
+}
+body {
+  overflow-x: clip;
+}
+.model {
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  transform: translate(-4%, -3%);
+  border-radius: 50%;
+  img,
+  canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    border-radius: 50%;
+  }
+  canvas {
+    touch-action: none;
+    cursor: grab;
+    &:active {
+      cursor: grabbing;
+    }
+  }
+}
+.orbit {
+  position: absolute;
+  width: calc(var(--size) * 1.52);
+  height: calc(var(--size) * 0.72);
+  transform: translate(-3%, -4%) rotate(-27deg);
+  border: 1px solid #ffffff32;
+  border-radius: 100%;
+  z-index: -1;
+  pointer-events: none;
+  &:before,
+  &:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    background: var(--rim);
+    width: 7px;
+    height: 7px;
+    border-radius: 100%;
+    box-shadow: 0 0 13px var(--rim);
+  }
+  &:after {
+    left: auto;
+    right: 5.9%;
+    top: 25%;
+    width: 5px;
+    height: 5px;
+    background: white;
+  }
+}
+figcaption {
+  position: absolute;
+  top: calc(50% + var(--size) * 0.47 + 1.25rem);
+  transform: translateX(-8%);
+  @include flex(0.6rem);
+  font-size: 0.82rem;
+  color: #acafbb;
+  svg.lucide {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}
+.tools {
+  position: absolute;
+  right: 0;
+  display: grid;
+  gap: 0.65rem;
+  .circle {
+    width: 40px;
+    height: 40px;
+  }
+}
+.strip {
+  @include panel;
+  @include flex(2vw);
+  padding: 0 2vw;
+  background: linear-gradient(110deg, #11151eca, #11141ddd);
+  backdrop-filter: blur(12px);
+}
+#choices {
+  position: relative;
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  button {
+    flex: 1 0 90px;
+    position: relative;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: clamp(124px, 15.6vh, 166px);
+    font-size: clamp(0.8rem, 1vw, 1.06rem);
+    color: #c8cad4;
+    &:hover img {
+      transform: scale(1.13);
+    }
+    img {
+      width: clamp(56px, 5.1vw, 92px);
+      height: auto;
+      transition: transform 0.28s;
+    }
+    &:nth-child(6) img {
+      transform: scale(1.34);
+    }
+    &[aria-pressed='true'] {
+      background: radial-gradient(
+        ellipse at bottom,
+        #ff6a3229,
+        transparent 75%
+      );
+      color: $accent;
+      img {
+        filter: drop-shadow(0 0 11px #ff703b55);
+      }
+      &:after {
+        content: '';
+        height: 3px;
+        width: 62%;
+        background: $accent;
+        position: absolute;
+        bottom: 0;
+        border-radius: 3px;
+      }
+    }
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+}
+@media (max-width: 1080px) {
+  .hero {
+    padding-left: 0;
+    grid-template-columns: 49% auto;
+  }
+  #stage {
+    left: 49%;
+    --size: 36vw;
+  }
+  .tools .circle {
+    width: 34px;
+    height: 34px;
+  }
+  #stats div + div {
+    padding-left: 1.35vw;
+    margin-left: 1.35vw;
+  }
+  .strip {
+    gap: 1vw;
+  }
+  .orbit {
+    width: calc(var(--size) * 1.36);
+  }
+  .facts {
+    gap: 0.65rem;
+  }
+  .primary,
+  .secondary {
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+}
+@media (min-width: 761px) {
+  .hero {
+    min-height: clamp(472px, 64svh, 765px);
+    padding-block: 1.75rem;
+  }
+  #stage {
+    --size: min(39vw, clamp(386px, 56.7svh, 650px));
+  }
+  @media (max-height: 800px) {
+    #planets {
+      padding-bottom: 3vh;
+    }
+    #choices button {
+      height: clamp(106px, 15.2svh, 124px);
+      img {
+        width: min(8svh, 5.1vw);
+      }
+    }
+    h1 {
+      font-size: min(9vw, 15svh);
+    }
+    #stats {
+      margin: 1.45rem 0 0.55rem;
+    }
+    #description {
+      font-size: clamp(0.94rem, 1.26vw, 1.08rem);
+    }
+  }
+}
+h1 {
+  margin-bottom: 0.22em;
+}
+@include mobile {
+  #planets {
+    padding: 0;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+    min-height: 0;
+  }
+  h1,
+  h1.long {
+    font-size: clamp(3.4rem, 15vw, 5rem);
+  }
+  #description {
+    font-size: 0.94rem;
+    max-width: none;
+  }
+  .kicker {
+    font-size: 0.62rem;
+  }
+  #stage {
+    position: relative;
+    inset: auto;
+    --size: min(70vw, 355px);
+    height: calc(var(--size) + 4.8rem);
+    margin: 0.5rem 0;
+    figcaption {
+      font-size: 0.75rem;
+      top: calc(100% - 2rem);
+    }
+    .tools {
+      right: -4px;
+    }
+  }
+  .model {
+    transform: translate(-3%, -4%);
+  }
+  .facts {
+    order: 3;
+    button {
+      flex: 1;
+      padding: 0 0.5rem;
+      font-size: 0.84rem;
+    }
+  }
+  #stats {
+    justify-content: space-around;
+    margin: 0.55rem 0 1rem;
+    div + div {
+      padding-left: 3vw;
+      margin-left: 0;
+    }
+    dt {
+      font-size: clamp(0.6rem, 2.6vw, 0.82rem);
+      gap: 0.2rem;
+      svg {
+        width: 0.88rem;
+      }
+    }
+    dd {
+      font-size: clamp(0.85rem, 4.4vw, 1.15rem);
+    }
+  }
+  .strip {
+    padding: 0 0.45rem;
+    border-radius: 1.1rem;
+    .circle {
+      height: 30px;
+      width: 30px;
+    }
+  }
+  #choices button {
+    height: 100px;
+    flex-basis: 25%;
+    min-width: 69px;
+    font-size: 0.68rem;
+    img {
+      width: 46px;
+    }
+  }
+}

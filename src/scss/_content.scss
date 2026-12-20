@@ -1,0 +1,168 @@
+@use 'tokens' as *;
+.lower {
+  padding: clamp(4rem, 8vw, 9rem) 3%;
+  border-bottom: $line;
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 4.8rem);
+  letter-spacing: -0.045em;
+  margin: 1rem 0 2rem;
+  line-height: 1.18;
+}
+.pairs {
+  display: flex;
+  gap: 1rem;
+  select {
+    @include panel;
+    font-weight: 600;
+    font-size: 1rem;
+    flex: 1;
+    min-width: 0;
+    padding: 1rem 1.4rem;
+    border-radius: 1rem;
+    color-scheme: dark;
+  }
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 1rem;
+  th,
+  td {
+    width: 33%;
+    text-align: center;
+    border-bottom: $line;
+    padding: 1.15rem 0.4rem;
+  }
+  th:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: $muted;
+  }
+  img {
+    display: block;
+    margin: 0 auto 1rem;
+  }
+  small {
+    color: $muted;
+  }
+  tbody tr:hover {
+    background: #ffffff06;
+  }
+}
+#about {
+  display: grid;
+  grid-template-columns: 40% auto;
+  gap: 10%;
+  p:not(.kicker) {
+    color: $muted;
+    line-height: 1.7;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+    padding: 1.45rem 0;
+    &:after {
+      content: '+';
+      float: right;
+      color: $accent;
+    }
+  }
+  details {
+    border-bottom: $line;
+    [href] {
+      color: $accent;
+    }
+    p {
+      padding: 0 0 1rem;
+    }
+    &[open] summary:after {
+      content: '−';
+    }
+  }
+}
+footer {
+  @include flex(0.3rem);
+  color: $muted;
+  font-size: 0.875rem;
+  padding: 2.2rem 0;
+  a {
+    margin-left: auto;
+    &:hover {
+      color: $accent;
+    }
+  }
+}
+dialog {
+  @include panel;
+  color: $ink;
+  background: #10131c;
+  padding: 0;
+  width: min(94vw, 580px);
+  &::backdrop {
+    background: #030408ba;
+    backdrop-filter: blur(10px);
+  }
+  article {
+    padding: 2rem;
+  }
+  button {
+    position: absolute;
+    right: 1.2rem;
+    top: 1.2rem;
+  }
+  h2 {
+    font-size: 2.3rem;
+    margin: 1rem 0;
+  }
+  p {
+    line-height: 1.7;
+    color: #c4c7d2;
+  }
+  dl {
+    margin-top: 1.4rem;
+    div {
+      @include flex(1rem);
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-top: $line;
+      dt {
+        color: $muted;
+      }
+    }
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@include mobile {
+  .lower {
+    padding-inline: 0;
+  }
+  table {
+    font-size: clamp(0.68rem, 3.1vw, 0.95rem);
+    th,
+    td {
+      padding: 0.8rem 0.1rem;
+    }
+    img {
+      width: 56px;
+      height: auto;
+    }
+  }
+  .pairs select {
+    padding: 0.75rem;
+  }
+  #about {
+    display: block;
+    aside {
+      margin-top: 1rem;
+    }
+  }
+  dialog article {
+    padding: 1.2rem;
+    font-size: 0.85rem;
+  }
+}

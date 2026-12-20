@@ -1,0 +1,21 @@
+$ink: #f8f9fb;
+$muted: #afb3c0;
+$accent: #ff773e;
+$line: 1px solid #ffffff25;
+$font: 'Manrope Variable', Arial, sans-serif;
+$gutter: clamp(1rem, 5vw, 6rem);
+@mixin flex($gap: 0) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+@mixin panel {
+  background: #10131ce0;
+  border: $line;
+  border-radius: 1.6rem;
+}
+@mixin mobile {
+  @media (max-width: 760px) {
+    @content;
+  }
+}
